@@ -139,13 +139,13 @@ public static class YamlConverter
     /// Serializes JSON to YAML using a generated YamlDotNet static context.
     /// </summary>
     /// <param name="json">The JSON text to serialize.</param>
-    /// <param name="context">The generated context containing the static YAML metadata.</param>
     /// <param name="jsonSerializerOptions">Optional settings used to parse the JSON document.</param>
+    /// <param name="context">The generated context containing the static YAML metadata.</param>
     /// <param name="sortAlphabetically">Whether to sort object keys alphabetically.</param>
     /// <param name="ignoreOrder">Whether to ignore JSON property order metadata.</param>
     /// <param name="defaultValuesHandling">How default values are handled.</param>
     /// <returns>The YAML representation of the JSON document.</returns>
-    public static string SerializeJsonStatic(string json, StaticContext context, JsonSerializerOptions? jsonSerializerOptions = null, bool sortAlphabetically = false, bool ignoreOrder = false, DefaultValuesHandling defaultValuesHandling = DefaultValuesHandling.Preserve)
+    public static string SerializeJsonStatic(string json, JsonSerializerOptions? jsonSerializerOptions, StaticContext context, bool sortAlphabetically = false, bool ignoreOrder = false, DefaultValuesHandling defaultValuesHandling = DefaultValuesHandling.Preserve)
     {
 #if NETSTANDARD2_0
         if (context is null)
