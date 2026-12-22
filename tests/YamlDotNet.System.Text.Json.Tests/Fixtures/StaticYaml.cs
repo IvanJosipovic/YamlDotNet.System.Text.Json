@@ -64,8 +64,8 @@ internal static class StaticYaml
     {
         return YamlConverter.SerializeJsonStatic(
             json,
-            Context,
             jsonSerializerOptions,
+            Context,
             sortAlphabetically,
             ignoreOrder,
             defaultValuesHandling);

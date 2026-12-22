@@ -10,7 +10,7 @@ public class StaticContextApiTests
     {
         Should.Throw<ArgumentNullException>(() => YamlConverter.Serialize("value", null!))
             .ParamName.ShouldBe("context");
-        Should.Throw<ArgumentNullException>(() => YamlConverter.SerializeJsonStatic("{}", null!))
+        Should.Throw<ArgumentNullException>(() => YamlConverter.SerializeJsonStatic("{}", null, (YamlDotNet.Serialization.StaticContext)null!))
             .ParamName.ShouldBe("context");
         Should.Throw<ArgumentNullException>(() => YamlConverter.Deserialize<string>("value", null!))
             .ParamName.ShouldBe("context");
@@ -30,7 +30,7 @@ public class StaticContextApiTests
             { // accepted by the supplied options
               "name": "api",
             }
-            """, new SharedYamlContext(), options).ShouldBe("name: api" + Environment.NewLine);
+            """, options, new SharedYamlContext()).ShouldBe("name: api" + Environment.NewLine);
     }
 
     [Fact]
